@@ -1,0 +1,35 @@
+@model TrainerDetailsViewModel
+@{ var blocked = Model.SessionsCount > 0; }
+
+<div class="card-r confirm-card">
+    <div class="confirm-icon"><i class="bi bi-trash3"></i></div>
+    <h2>Delete this trainer?</h2>
+    <p>This can't be undone.</p>
+
+    <div class="confirm-summary">
+        <span class="avatar">@Model.Initials</span>
+        <div>
+            <div class="fw-800">@Model.Name</div>
+            <div class="muted" style="font-size:13.5px">@Model.Specialty · @Model.Email</div>
+        </div>
+    </div>
+
+    <div class="callout @(blocked ? "danger" : "")" style="text-align:left;margin-bottom:22px">
+        <i class="bi @(blocked ? "bi-exclamation-triangle" : "bi-info-circle")"></i>
+        <div>
+            @if (blocked)
+            {
+                <text><strong>@Model.Name has @Model.SessionsCount session(s)</strong> on record, so the delete will be refused.</text>
+            }
+            else
+            {
+                <text>Trainers who have <strong>any sessions</strong> on record (past or upcoming) can't be deleted, to keep the schedule history intact.</text>
+            }
+        </div>
+    </div>
+
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="confirm-actions">
+        <a class="btn-r btn-outline-r" asp-action="Details" asp-route-id="@Model.Id">Keep trainer</a>
+        <button type="submit" class="btn-r btn-danger-r"><i class="bi bi-trash3"></i> Delete</button>
+    </form>
+</div>

@@ -1,0 +1,42 @@
+@model IEnumerable<PlanViewModel>
+
+<div class="page-head">
+    <div>
+        <h1 class="page-title">Plans</h1>
+        <p class="page-sub">Membership plans offered by the gym. Edit a plan or switch it on and off.</p>
+    </div>
+</div>
+
+<div class="grid-cards">
+@foreach (var p in Model)
+{
+    <div class="card-r plan-card @(p.IsActive ? "" : "inactive")">
+        <div class="trainer-top" style="justify-content:space-between">
+            <h3 class="plan-name">@p.Name</h3>
+            <span class="badge-r @(p.IsActive ? "badge-ok" : "badge-mute")">@(p.IsActive ? "Active" : "Inactive")</span>
+        </div>
+        <div class="plan-price">@p.Price.ToString("0")<small>EGP</small></div>
+        <div class="plan-meta"><i class="bi bi-calendar-event"></i> @p.DurationDays days</div>
+        <p class="plan-desc">@p.Description</p>
+
+        <div class="card-foot">
+            @if (p.IsActive)
+            {
+                <a class="btn-r btn-outline-r" asp-action="Edit" asp-route-id="@p.Id"><i class="bi bi-pencil"></i> Edit</a>
+            }
+
+            @* It CHANGES data -> POST form + anti-forgery token (added by the form tag helper), not an <a> link *@
+            <form asp-action="ToggleStatus" asp-route-id="@p.Id" method="post" style="flex:1;margin:0;display:flex">
+                @if (p.IsActive)
+                {
+                    <button type="submit" class="btn-r btn-soft-danger" style="flex:1"><i class="bi bi-pause-circle"></i> Deactivate</button>
+                }
+                else
+                {
+                    <button type="submit" class="btn-r btn-soft-ok" style="flex:1"><i class="bi bi-play-circle"></i> Activate</button>
+                }
+            </form>
+        </div>
+    </div>
+}
+</div>
